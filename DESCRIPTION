@@ -1,0 +1,37 @@
+Package: taxonomy.assignr
+Title: Assign Taxon Names to the 'iNaturalist' Taxonomy
+Version: 0.1.0
+Authors@R:
+    person("Antranig", "Basman", , "amb26cran@ponder.org.uk", role = c("aut", "cre"))
+Description: Assigns the taxon names in a data frame to the 'iNaturalist' taxonomy
+    <https://www.inaturalist.org>, giving each its taxon id, accepted name, name status and higher ranks, and a
+    table of the taxa assigned with their common names and images. Names are resolved first on the user's machine,
+    against a 'SQLite' database built from 'iNaturalist' open data and the Catalogue of Life Extended Release
+    <https://www.catalogueoflife.org>, which recognises synonyms that 'iNaturalist' does not record. Only
+    the names these do not settle are looked up through a shared web service, which rations requests to the
+    'iNaturalist' API between its users and caches the answers.
+License: MIT + file LICENSE
+URL: https://github.com/IMERSS/taxonomy.assignr
+BugReports: https://github.com/IMERSS/taxonomy.assignr/issues
+Depends:
+    R (>= 4.1)
+Imports:
+    curl,
+    DBI,
+    httr2 (>= 1.0.0),
+    readr (>= 2.0.0),
+    RSQLite,
+    stats,
+    tools,
+    utils
+Suggests:
+    jsonlite,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
+Encoding: UTF-8
+Language: en-GB
+Roxygen: list(markdown = TRUE)

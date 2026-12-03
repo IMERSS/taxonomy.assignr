@@ -1,0 +1,7 @@
+col:ID	col:parentID	col:status	col:rank	col:scientificName	col:authorship
+P		accepted	phylum	Tracheophyta	
+F	P	accepted	family	Typhaceae	
+G	F	accepted	genus	Typha	
+L	G	accepted	species	Typha latifolia	L.
+S1	L	synonym	species	Typha oldname	
+S2	L	synonym	variety	Typha latifolia var. elongata	

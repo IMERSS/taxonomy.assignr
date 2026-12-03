@@ -1,0 +1,6 @@
+^cran-comments\.md$
+^.*\.Rproj$
+^\.Rproj\.user$
+^README\.Rmd$
+^doc$
+^Meta$

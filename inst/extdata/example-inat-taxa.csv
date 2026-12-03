@@ -1,0 +1,10 @@
+taxon_id	ancestry	rank_level	rank	name	active
+48460		100	stateofmatter	Life	true
+47126	48460	70	kingdom	Plantae	true
+211194	48460/47126	60	phylum	Tracheophyta	true
+47163	48460/47126/211194	30	family	Typhaceae	true
+47162	48460/47126/211194/47163	20	genus	Typha	true
+62781	48460/47126/211194/47163/47162	10	species	Typha × glauca	true
+62782	48460/47126/211194/47163/47162	10	species	Typha latifolia	true
+62783	48460/47126/211194/47163/47162	10	species	Typha oldname	false
+62784	48460/47126/211194/47163/47162	11	complex	Typha latifolia	true

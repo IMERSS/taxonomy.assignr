@@ -1,0 +1,132 @@
+---
+title: "Assigning names to the iNaturalist taxonomy"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Assigning names to the iNaturalist taxonomy}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+taxonomy.assignr takes a data frame of taxon names, such as a checklist or a set of occurrence records. For each row
+it gives the [iNaturalist](https://www.inaturalist.org) taxon the name refers to:
+
+- its id and name;
+- whether the name supplied is iNaturalist's accepted name;
+- its higher ranks.
+
+It also builds a table of the taxa assigned and their ancestors, with common names and images, for use in
+visualisations.
+
+## How names are resolved
+
+Most names in a checklist are iNaturalist's own, and can be matched without asking anyone. So the package works in two
+stages.
+
+1. **On your machine:**
+   - **The database:** the first time you use it, the package downloads iNaturalist's open data taxa table and the
+     newest [Catalogue of Life](https://www.catalogueoflife.org) Extended Release (COL XR), about 220 MB, and builds a
+     SQLite database of about 2 GB. That takes a minute or two on a local disk.
+   - **What it settles:** a name matching exactly one active iNaturalist taxon of its phylum. Most names are.
+   - **What it suggests:** for names iNaturalist doesn't know, COL's synonymy usually suggests the taxon meant.
+2. **Through the IMERSS taxon service**, at `api.imerss.org`. The remaining names are sent there in one job, together
+   with the taxa whose common names and images the table needs.
+   - **The rate limit:** iNaturalist's API is shared by everyone, at one request every 2 seconds. A large job can
+     take a while, and the package reports progress and an expected time of completion.
+   - **The cache:** answers are cached on the service, so names others have asked about recently return at once.
+
+## A small example
+
+The package includes a tiny taxonomy of the cattails, *Typha*, in the same form as the real dumps. It lets the
+examples run without a download:
+
+```{r}
+library(taxonomy.assignr)
+dumps <- example_dumps()
+dumps
+```
+
+`resolve_names()` resolves names against the dumps alone. Names should already be sanitized (see
+`sanitize_species_name()`) and phyla given as iNaturalist's (see `adapt_phylum()`).
+
+```{r}
+resolved <- resolve_names(dumps, c("Typha latifolia", "Typha glauca", "Typha oldname", "Typha nonesuch"),
+                          "Tracheophyta")
+resolved[, c("name", "method", "id", "iNaturalistTaxonName", "nameStatus", "final")]
+```
+
+The methods are:
+
+- **`inat-exact`:** an exact match to an active iNaturalist taxon.
+- **`inat-hybrid-sign`:** matched once the missing hybrid sign is inserted ("*Typha glauca*" is iNaturalist's
+  *Typha × glauca*).
+- **`col-synonymy`:** a synonym COL recognises. *Typha oldname* is inactive in iNaturalist, and COL makes it a
+  synonym of *Typha latifolia*.
+- **`unresolved`:** found in neither source.
+
+Only the first two are `final`. The others are suggestions, which go to the service for iNaturalist's API to confirm.
+
+## Assigning a data frame
+
+`assign_taxa()` does the whole job for a data frame. A *strategy* names the columns to read and write. The strategies
+are those of the `assignBNames.js` script this package replaces, e.g. `"DwCA"` for Darwin Core
+`scientificName` and `phylum` columns:
+
+```{r}
+checklist <- data.frame(
+  scientificName = c("Typha latifolia L.", "Typha latifolia", "Typha x glauca", "Typha sp.", "Typha oldname"),
+  phylum = "Anthophyta"
+)
+result <- assign_taxa(checklist, "DwCA", dumps = dumps, offline = TRUE)
+result
+result$assigned[, c("scientificName", "iNaturalistTaxonId", "iNaturalistTaxonName", "nameStatus", "genus",
+                    "species")]
+```
+
+What happened to each row:
+
+- **Sanitizing:** names were cleaned before lookup. "*Typha x glauca*" became *Typha × glauca*, and "*Typha sp.*"
+  became the genus *Typha*.
+- **Phylum:** the obsolete phylum "Anthophyta" was mapped onto iNaturalist's "Tracheophyta".
+- **Authorities:** a name with its authority, "*Typha latifolia L.*", is not matched. Supply names without
+  authorities.
+
+With `offline = TRUE` the service isn't asked, so the COL suggestion for *Typha oldname* stands, marked
+"unaccepted". Every name the dumps didn't settle exactly is listed for review:
+
+```{r}
+result$review[, c("name", "dumpMethod", "dumpName", "apiStatus", "assignedName")]
+```
+
+The taxa table lists every taxon assigned, with each ancestor at the ranks visualisations use:
+
+```{r}
+result$taxa
+close_dumps(dumps)
+```
+
+## With real data
+
+With real data, the first call builds the database, and the remaining names go to the taxon service:
+
+```{r, eval = FALSE}
+checklist <- read.csv("checklist.csv")
+result <- assign_taxa(checklist, "DwCA", overrides = list(rankField = "taxonRank"))
+write_assignment(result, "checklist")   # checklist-assigned.csv, checklist-assigned-taxa.csv, ...
+```
+
+A large job may take hours. You can submit it and collect it later instead, in another session if need be. The
+service keeps a finished job for an hour.
+
+```{r, eval = FALSE}
+pending <- start_assignment(checklist, "DwCA")
+saveRDS(pending, "pending.rds")
+# ... later
+result <- finish_assignment(readRDS("pending.rds"))
+```
+
+The database is kept in `dumps_dir()`, and is only rebuilt when you call `update_dumps()`, so a run's answers don't
+change under you. When newer dumps are released, opening the database tells you, at most once a week.

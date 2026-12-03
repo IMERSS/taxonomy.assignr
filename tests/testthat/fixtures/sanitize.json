@@ -1,0 +1,134 @@
+[
+ {
+  "name": "  Carex sp. ",
+  "sanitized": "Carex"
+ },
+ {
+  "name": "Blidingia spp.",
+  "sanitized": "Blidingia"
+ },
+ {
+  "name": "Myxicola sp.A",
+  "sanitized": "Myxicola sp.A"
+ },
+ {
+  "name": "Haliclona sp.1",
+  "sanitized": "Haliclona sp.1"
+ },
+ {
+  "name": "Salix ?",
+  "sanitized": "Salix "
+ },
+ {
+  "name": "Salix / Populus",
+  "sanitized": "Salix"
+ },
+ {
+  "name": "Typha x glauca",
+  "sanitized": "Typha"
+ },
+ {
+  "name": "x Elyleymus",
+  "sanitized": "× Elyleymus"
+ },
+ {
+  "name": "Galium (Galium) aparine",
+  "sanitized": "Galium aparine"
+ },
+ {
+  "name": "Rubus 'Himalayan Giant'",
+  "sanitized": "Rubus"
+ },
+ {
+  "name": "Poa annua ssp. annua",
+  "sanitized": "Poa annua annua"
+ },
+ {
+  "name": "Poa annua subs. annua",
+  "sanitized": "Poa annua annua"
+ },
+ {
+  "name": "Poa annua subsp. annua",
+  "sanitized": "Poa annua annua"
+ },
+ {
+  "name": "Carex grp.",
+  "sanitized": "Carex"
+ },
+ {
+  "name": "Carex grp",
+  "sanitized": "Carex"
+ },
+ {
+  "name": "Carex group",
+  "sanitized": "Carex"
+ },
+ {
+  "name": "Carex nr pachystachya",
+  "sanitized": "Carex pachystachya"
+ },
+ {
+  "name": "Rosa nutkana var. hispida",
+  "sanitized": "Rosa nutkana hispida"
+ },
+ {
+  "name": "Carex ined.",
+  "sanitized": "Carex"
+ },
+ {
+  "name": "Carex etc.",
+  "sanitized": "Carex"
+ },
+ {
+  "name": "Carex aff. obnupta",
+  "sanitized": "Carex obnupta"
+ },
+ {
+  "name": "Rubus agg.",
+  "sanitized": "Rubus"
+ },
+ {
+  "name": "Carex s.lat.",
+  "sanitized": "Carex"
+ },
+ {
+  "name": "Carex s. lat.",
+  "sanitized": "Carex"
+ },
+ {
+  "name": "Rosa f. alba",
+  "sanitized": "Rosa alba"
+ },
+ {
+  "name": "Taraxacum officinale species complex",
+  "sanitized": "Taraxacum officinale"
+ },
+ {
+  "name": "Carex complex",
+  "sanitized": "Carex"
+ },
+ {
+  "name": "Carex cf. obnupta",
+  "sanitized": "Carex obnupta"
+ },
+ {
+  "name": "Carex cfr. obnupta",
+  "sanitized": "Carex obnupta"
+ },
+ {
+  "name": "Carex cf obnupta",
+  "sanitized": "Carex obnupta"
+ },
+ {
+  "name": "Carex obnupta ?",
+  "sanitized": "Carex obnupta "
+ },
+ {
+  "name": "M�ller",
+  "sanitized": "Mueller"
+ },
+ {
+  "name": "Agrostis  stolonifera",
+  "sanitized": "Agrostis  stolonifera"
+ }
+]
