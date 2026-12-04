@@ -1,3 +1,13 @@
+## Test environments
+
+* local: Ubuntu 26.04 (WSL2), R 4.5.2
+* win-builder: R-devel
+* R-hub (GitHub Actions), all R-devel (4.7.0):
+  * Ubuntu 26.04
+  * Windows Server 2022
+  * macOS 26 (arm64)
+  * macOS 27 (arm64) with sanitizers (m1-san)
+
 ## R CMD check results
 
 0 errors | 0 warnings | 1 note
